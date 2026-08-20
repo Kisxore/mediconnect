@@ -26,6 +26,7 @@ concatenated SQL — worth mentioning in your submission notes even though
 password auth is the headline technique.
 """
 
+import os
 import sqlite3
 from datetime import date
 from functools import wraps
@@ -35,9 +36,10 @@ from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
 
-# In a real deployment this must come from an environment variable / secrets
-# manager, never be hard-coded, and never be committed to source control.
-app.config["SECRET_KEY"] = "dev-only-secret-change-me"
+# SECURITY: read from the environment in production (set on the host, e.g.
+# Render) so the real value is never hard-coded or committed to source
+# control. Falls back to a dev-only placeholder for local runs.
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-only-secret-change-me")
 
 # SECURITY: cookie hardening.
 # HTTPONLY   -> client-side JavaScript cannot read the session cookie, which
@@ -264,6 +266,10 @@ def delete_medicine(medicine_id):
     return redirect(url_for("dashboard"))
 
 
+# Runs on import, so the database exists whether the app is started with
+# `python app.py` (local dev) or imported by a production server like
+# gunicorn, which never executes the __main__ block below.
+init_db()
+
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True)
