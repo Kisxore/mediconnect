@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Today's schedule · MediConnect{% endblock %}
+
+{% block content %}
+<section class="dash-head">
+  <p class="eyebrow">{{ today }}</p>
+  <h1>{{ elder_name }}'s pillbox</h1>
+  <p class="dash-copy">Mark a compartment as given once the dose is actually taken — this records who confirmed it and when, not just that a reminder was sent.</p>
+</section>
+
+<section class="pillbox">
+  {% for slot in time_slots %}
+    <div class="compartment">
+      <div class="compartment-tab">{{ slot }}</div>
+      <div class="compartment-body">
+        {% if schedule[slot] %}
+          {% for med in schedule[slot] %}
+            <article class="pill-card {% if med['last_taken_date'] == today %}pill-card--done{% endif %}">
+              <div class="pill-info">
+                <h2>{{ med['name'] }}</h2>
+                <p>{{ med['dosage'] }}</p>
+              </div>
+              <div class="pill-actions">
+                {% if med['last_taken_date'] == today %}
+                  <span class="status status--done">Given today</span>
+                {% else %}
+                  <form method="post" action="{{ url_for('mark_taken', medicine_id=med['id']) }}">
+                    <button type="submit" class="btn btn-taken">Mark given</button>
+                  </form>
+                {% endif %}
+                <form method="post" action="{{ url_for('delete_medicine', medicine_id=med['id']) }}" onsubmit="return confirm('Remove {{ med['name'] }} from the schedule?');">
+                  <button type="submit" class="btn btn-text">Remove</button>
+                </form>
+              </div>
+            </article>
+          {% endfor %}
+        {% else %}
+          <p class="compartment-empty">Nothing scheduled</p>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+</section>
+
+<section class="add-medicine">
+  <h2>Add a medicine</h2>
+  <form method="post" action="{{ url_for('add_medicine') }}" class="add-form">
+    <div class="field">
+      <label for="name">Medicine name</label>
+      <input type="text" id="name" name="name" placeholder="e.g. Amlodipine" required>
+    </div>
+    <div class="field">
+      <label for="dosage">Dosage</label>
+      <input type="text" id="dosage" name="dosage" placeholder="e.g. 5mg, one tablet" required>
+    </div>
+    <div class="field">
+      <label for="time_of_day">Time of day</label>
+      <select id="time_of_day" name="time_of_day" required>
+        {% for slot in time_slots %}
+          <option value="{{ slot }}">{{ slot }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Add to schedule</button>
+  </form>
+</section>
+{% endblock %}

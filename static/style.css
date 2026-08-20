@@ -1,0 +1,327 @@
+/* ---------- tokens ---------- */
+:root {
+  --bg: #F4F7F2;
+  --surface: #FFFFFF;
+  --ink: #1F3A3D;
+  --ink-muted: #5B7267;
+  --line: #DCE6DE;
+
+  --coral: #E8734A;
+  --sage: #6B9080;
+  --sage-deep: #4C6B5D;
+  --amber: #F2C14E;
+
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --shadow: 0 10px 30px -18px rgba(31, 58, 61, 0.35);
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+a { color: var(--sage-deep); }
+
+/* ---------- topbar ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px clamp(20px, 5vw, 56px);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: linear-gradient(155deg, var(--coral), var(--amber));
+  display: inline-block;
+}
+
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.topbar-user {
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- layout ---------- */
+.page {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 56px);
+}
+
+.page-footer {
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+  padding: 32px 16px 48px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--sage-deep);
+  margin: 0 0 8px;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+/* ---------- flash messages ---------- */
+.flash-stack { margin-bottom: 20px; }
+
+.flash {
+  background: #FFF3EA;
+  border: 1px solid #F0C7AC;
+  color: #8A4425;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+}
+
+/* ---------- buttons & forms ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 999px;
+  padding: 11px 22px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn:focus-visible { outline: 3px solid var(--sage); outline-offset: 2px; }
+
+.btn-primary { background: var(--ink); color: white; }
+.btn-primary:hover { box-shadow: var(--shadow); }
+
+.btn-block { width: 100%; margin-top: 6px; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-muted);
+  border: 1px solid var(--line);
+}
+
+.btn-taken {
+  background: var(--sage);
+  color: white;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+}
+
+.btn-text {
+  background: transparent;
+  color: var(--ink-muted);
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  text-decoration: underline;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin: 16px 0 6px;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ink);
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px rgba(107, 144, 128, 0.25);
+}
+
+/* ---------- auth pages ---------- */
+.auth-shell {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0 40px;
+}
+
+.auth-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: clamp(28px, 5vw, 44px);
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-copy {
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+  margin-top: -4px;
+}
+
+.auth-switch {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+/* ---------- dashboard ---------- */
+.dash-head { margin-bottom: 28px; }
+.dash-copy { color: var(--ink-muted); max-width: 60ch; }
+
+.pillbox {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+  margin-bottom: 40px;
+}
+
+.compartment {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.compartment-tab {
+  background: var(--ink);
+  color: white;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 12px 16px;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  width: fit-content;
+  margin: 0 0 0 14px;
+}
+
+.compartment-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.compartment-empty {
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+  font-style: italic;
+  margin: 6px 0;
+}
+
+.pill-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  background: #FBFDFA;
+}
+
+.pill-card--done {
+  background: #F1F7F3;
+  border-color: var(--sage);
+}
+
+.pill-info h2 {
+  font-size: 1rem;
+  margin: 0 0 2px;
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+.pill-info p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+}
+
+.pill-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  gap: 8px;
+}
+
+.status--done {
+  color: var(--sage-deep);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+/* ---------- add-medicine form ---------- */
+.add-medicine {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(22px, 4vw, 32px);
+}
+
+.add-medicine h2 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  margin: 0 0 4px;
+}
+
+.add-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0 16px;
+  align-items: end;
+}
+
+.add-form .btn { grid-column: 1 / -1; justify-self: start; margin-top: 18px; }
+
+@media (max-width: 480px) {
+  .topbar { flex-direction: column; align-items: flex-start; gap: 10px; }
+}

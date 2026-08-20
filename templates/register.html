@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Create account · MediConnect{% endblock %}
+
+{% block content %}
+<section class="auth-shell">
+  <div class="auth-card">
+    <p class="eyebrow">Get started</p>
+    <h1>Set up a caregiver account</h1>
+    <p class="auth-copy">Use at least 8 characters. Your password is hashed with PBKDF2-SHA256 before it's ever written to the database.</p>
+
+    <form method="post" novalidate>
+      <label for="elder_name">Who are you caring for?</label>
+      <input type="text" id="elder_name" name="elder_name" placeholder="e.g. Amma, Lakshmi" required>
+
+      <label for="username">Choose a username</label>
+      <input type="text" id="username" name="username" autocomplete="username" required>
+
+      <label for="password">Choose a password</label>
+      <input type="password" id="password" name="password" autocomplete="new-password" minlength="8" required>
+
+      <button type="submit" class="btn btn-primary btn-block">Create account</button>
+    </form>
+
+    <p class="auth-switch">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+  </div>
+</section>
+{% endblock %}

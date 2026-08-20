@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Log in · MediConnect{% endblock %}
+
+{% block content %}
+<section class="auth-shell">
+  <div class="auth-card">
+    <p class="eyebrow">Welcome back</p>
+    <h1>Log in to your family's schedule</h1>
+    <p class="auth-copy">Your password is never stored in plain text — only a salted hash is kept, on this server, for comparison at login.</p>
+
+    <form method="post" novalidate>
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" autocomplete="username" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+      <button type="submit" class="btn btn-primary btn-block">Log in</button>
+    </form>
+
+    <p class="auth-switch">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+  </div>
+</section>
+{% endblock %}
